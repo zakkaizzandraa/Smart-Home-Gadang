@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Gadang Pintar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --merah:#B5121B; --merah-tua:#6E0A12; --hitam:#1B1210; --emas:#D9A520; --emas-muda:#F2D27A;
+  --krem:#F8EED6; --krem2:#EFE0BB; --teks:#2A1A14; --hijau:#2E7D32; --waspada:#C77D0A;
+  --serif:'Cinzel',Georgia,'Times New Roman',serif; --sans:'Nunito',system-ui,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--sans); color:var(--teks); background-color:#2B0B0E;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4 L44 24 L24 44 L4 24 Z' fill='none' stroke='%23D9A520' stroke-opacity='.13' stroke-width='1.5'/%3E%3Cpath d='M24 16 L32 24 L24 32 L16 24 Z' fill='%23D9A520' fill-opacity='.08'/%3E%3C/svg%3E");
+  min-height:100vh;
+}
+/* ---------- header / rumah gadang ---------- */
+header{background:linear-gradient(180deg,#120808 0%,var(--merah-tua) 100%);color:var(--krem);text-align:center;padding:18px 16px 0;position:relative}
+.roof{width:min(460px,86%);height:auto;display:block;margin:0 auto -2px}
+.salam{font-family:var(--serif);letter-spacing:.35em;font-size:.72rem;color:var(--emas-muda);text-transform:uppercase;margin-top:6px}
+h1.rumah{font-family:var(--serif);font-weight:800;font-size:clamp(1.5rem,4.5vw,2.4rem);margin:6px 0 4px;color:var(--emas);text-shadow:0 2px 0 #000;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.edit-btn{background:transparent;border:1px solid var(--emas);color:var(--emas);border-radius:8px;cursor:pointer;font-size:.85rem;padding:3px 9px}
+.edit-btn:hover{background:var(--emas);color:var(--hitam)}
+.name-edit{display:inline-flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.name-edit input{font-family:var(--serif);font-size:1.2rem;padding:6px 10px;border-radius:8px;border:2px solid var(--emas);background:#fff8e6;min-width:min(340px,80vw)}
+.sub{font-size:.9rem;color:#EBD9B0;margin-bottom:14px}
+.songket{height:16px;background-repeat:repeat-x;background-size:24px 14px;background-position:bottom;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 14 L12 0 L24 14 Z' fill='%23D9A520'/%3E%3Cpath d='M6 14 L12 6 L18 14 Z' fill='%236E0A12'/%3E%3C/svg%3E")}
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:20px 14px 40px}
+h2.sec{font-family:var(--serif);color:var(--emas);font-size:1.15rem;letter-spacing:.08em;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2.sec::before,h2.sec::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--emas),transparent);opacity:.6}
+.grid{display:grid;gap:14px}
+.g-stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g-rooms{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g-2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--krem);border:1px solid var(--emas);border-top:5px solid var(--merah);border-radius:12px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35);position:relative}
+.card.trip{border-top-color:#000;box-shadow:0 0 0 2px var(--merah),0 6px 18px rgba(0,0,0,.35)}
+.card h3{font-family:var(--serif);margin:0;font-size:1.05rem;color:var(--merah-tua)}
+.stat .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#7a5a3a;font-weight:700}
+.stat .val{font-family:var(--serif);font-size:1.6rem;font-weight:800;color:var(--merah-tua);margin-top:2px}
+.stat .val small{font-size:.8rem;font-family:var(--sans);color:#7a5a3a;font-weight:600}
+.stat.sun .val{color:#9A6A00}
+.meter{height:14px;border-radius:8px;background:#d8c79c;overflow:hidden;margin:8px 0 4px;border:1px solid #b79b5a}
+.meter>i{display:block;height:100%;width:0;background:var(--hijau);transition:width .4s,background .3s}
+.meter.warn>i{background:var(--waspada)} .meter.bad>i{background:var(--merah)}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;color:#fff;background:var(--hijau);vertical-align:middle}
+.badge.warn{background:var(--waspada)} .badge.bad{background:var(--merah)} .badge.gray{background:#8a7550}
+.muted{color:#7a5a3a;font-size:.82rem}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+/* ---------- tombol & input ---------- */
+button,.btn{font-family:var(--sans);font-weight:700;cursor:pointer;border-radius:8px;border:1px solid var(--merah-tua);background:var(--merah);color:#fff;padding:7px 14px;font-size:.88rem}
+button:hover{background:var(--merah-tua)}
+button.gold{background:var(--emas);color:var(--hitam);border-color:#9A7410} button.gold:hover{background:var(--emas-muda)}
+button.ghost{background:transparent;color:var(--merah-tua)} button.ghost:hover{background:var(--krem2)}
+button.icon{padding:3px 8px;font-size:.85rem}
+input[type=text],input[type=number],select{font-family:var(--sans);font-size:.9rem;padding:6px 8px;border-radius:8px;border:1px solid #b79b5a;background:#fffaf0;color:var(--teks);max-width:100%}
+input[type=number]{width:96px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:.78rem;font-weight:700;color:#7a5a3a}
+/* ---------- perangkat ---------- */
+.dev{border:1px solid #d8c59a;border-left:5px solid var(--emas);background:#fffaf0;border-radius:10px;padding:8px 10px;margin-top:8px}
+.dev.off{opacity:.72;border-left-color:#aaa}
+.dev.src{border-left-color:var(--hijau);background:#f3f9ea}
+.dev .nm{font-weight:800}
+.dev .pw{font-family:var(--serif);font-weight:800;color:var(--merah-tua);margin-left:auto}
+.dev.src .pw{color:var(--hijau)}
+.dev .ctl{margin-top:6px;font-size:.82rem}
+.stepper{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.stepper button{padding:1px 9px}
+.sl{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.sl input{width:110px;accent-color:var(--merah)}
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#9b8a6a;border-radius:24px;cursor:pointer;transition:.2s}
+.switch span::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+span{background:var(--hijau)}
+.switch input:checked+span::before{transform:translateX(18px)}
+.empty{color:#8a6f45;font-style:italic;font-size:.88rem;padding:8px 0}
+.cat{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #cdb98a}
+.cat:last-child{border-bottom:0}
+.cat .i{font-size:1.3rem}
+.big{font-family:var(--serif);font-size:1.35rem;font-weight:800;color:var(--merah-tua)}
+.log{max-height:260px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:#1B1210;color:#F2D27A;border-radius:8px;padding:10px;margin-top:10px}
+.log div{padding:2px 0;border-bottom:1px solid #3a2a22}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--hitam);color:var(--emas-muda);border:2px solid var(--emas);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:92vw;font-weight:700}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:var(--merah-tua);color:#fff;border-color:#fff}
+footer{color:#cdb98a;text-align:center;font-size:.8rem;padding:10px 14px 30px}
+footer b{color:var(--emas)}
+</style>
+</head>
+<body>
+<header>
+  <svg class="roof" viewBox="0 0 420 128" role="img" aria-label="Rumah Gadang">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D27A"/><stop offset="1" stop-color="#C58F12"/></linearGradient></defs>
+    <path d="M6,102 C40,98 70,62 78,16 C90,54 122,80 152,84 L170,84 C176,50 190,26 210,4 C230,26 244,50 250,84 L268,84 C298,80 330,54 342,16 C350,62 380,98 414,102 Z" fill="url(#g)" stroke="#000" stroke-width="2"/>
+    <path d="M60,102 L360,102 L350,124 L70,124 Z" fill="#6E0A12" stroke="#000" stroke-width="2"/>
+    <g fill="#D9A520"><rect x="96" y="104" width="8" height="20"/><rect x="146" y="104" width="8" height="20"/><rect x="196" y="104" width="8" height="20"/><rect x="246" y="104" width="8" height="20"/><rect x="296" y="104" width="8" height="20"/><rect x="346" y="104" width="6" height="20" opacity="0"/></g>
+    <g fill="#F8EED6"><path d="M210,60 l9,12 l-9,12 l-9,-12z"/><path d="M150,92 l5,7 l-5,7 l-5,-7z"/><path d="M270,92 l5,7 l-5,7 l-5,-7z"/></g>
+  </svg>
+  <div class="salam">Salamaik Datang di</div>
+  <div id="head"></div>
+  <div class="sub">Manajemen beban listrik cerdas · cegah <i>overload tripping</i> · manfaatkan energi surya</div>
+  <div class="songket"></div>
+</header>
+
+<main>
+  <h2 class="sec">Beban Rumah</h2>
+  <div class="grid g-stats" id="stats"></div>
+  <div class="card" style="margin-top:14px">
+    <div class="row spread"><b>Beban netto vs kapasitas MCB rumah</b><span id="statusRumah"></span></div>
+    <div class="meter" id="meterRumah"><i></i></div>
+    <div class="row spread">
+      <span class="muted" id="meterText"></span>
+      <span class="row">
+        <label class="f" style="flex-direction:row;align-items:center;gap:6px">Batas MCB (W)
+          <input type="number" id="batasRumah" min="300" max="50000" step="100">
+        </label>
+        <button class="gold" onclick="setBatasRumah()">Atur</button>
+      </span>
+    </div>
+  </div>
+
+  <h2 class="sec">Bilik &amp; Perangkat</h2>
+  <div class="grid g-rooms" id="rooms"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>+ Tambah Ruangan Baru</h3>
+    <div class="row" style="margin-top:8px">
+      <label class="f">Nama ruangan<input type="text" id="rNama" placeholder="mis. Surau, Biliak Tamu" maxlength="40"></label>
+      <label class="f">Batas panel (W)<input type="number" id="rBatas" value="1500" min="100" max="20000" step="100"></label>
+      <button class="gold" style="align-self:flex-end" onclick="tambahRuangan()">Tambah</button>
+    </div>
+  </div>
+
+  <h2 class="sec">Gudang Perangkat</h2>
+  <div class="card">
+    <div class="muted">Perangkat yang belum terpasang di ruangan manapun. Perangkat tetap hidup walau ruangannya dihapus (relasi agregasi).</div>
+    <div id="gudang"></div>
+  </div>
+
+  <h2 class="sec">Katalog Jenis Perangkat</h2>
+  <div class="grid g-2">
+    <div class="card"><h3>Daftar Jenis</h3><div id="katalog"></div></div>
+    <div class="card">
+      <h3>+ Tambah Jenis Perangkat</h3>
+      <div class="row" style="margin-top:8px">
+        <label class="f">Nama jenis<input type="text" id="jNama" placeholder="mis. Kipas Angin" maxlength="40"></label>
+        <label class="f">Kelas dasar (pewarisan)
+          <select id="jKelas">
+            <option value="umum">Perangkat Umum (beban)</option>
+            <option value="lampu">Lampu Cerdas (ada kecerahan)</option>
+            <option value="ac">Air Conditioner (suhu 16–30 °C)</option>
+            <option value="waterheater">Pemanas Air</option>
+            <option value="inverter">Inverter Surya (sumber)</option>
+            <option value="sumber">Sumber Energi Lain (negatif)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="f">Daya (W)<input type="number" id="jWatt" value="100" min="1" max="20000"></label>
+        <label class="f">Prioritas
+          <select id="jPrio"><option value="1">1 – sangat penting</option><option value="2">2</option><option value="3" selected>3 – sedang</option><option value="4">4</option><option value="5">5 – paling rendah</option></select>
+        </label>
+        <button class="gold" style="align-self:flex-end" onclick="tambahJenis()">Tambah ke Katalog</button>
+      </div>
+      <div class="muted" style="margin-top:8px">Menghapus jenis dari katalog tidak menghapus perangkat yang sudah terpasang.</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Load Shedding &amp; Tagihan</h2>
+  <div class="grid g-2">
+    <div class="card">
+      <h3>Load Shedding</h3>
+      <div class="muted" style="margin:6px 0 10px">Mematikan perangkat berprioritas rendah (angka prioritas terbesar) saat panel ruangan atau MCB rumah overload. Sumber energi tidak pernah dimatikan.</div>
+      <div class="row">
+        <button onclick="aksi('/api/shedding')">⚡ Jalankan Load Shedding</button>
+        <label class="row" style="font-weight:700;font-size:.88rem"><span class="switch"><input type="checkbox" id="autoShed" onchange="aksi('/api/auto',{nilai:this.checked?1:0})"><span></span></span> Otomatis</label>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="card">
+      <h3>Tagihan Listrik PLN</h3>
+      <div class="muted" id="golongan" style="margin:4px 0 8px"></div>
+      <div class="row">
+        <label class="f">Tarif (Rp/kWh)<input type="number" id="tarif" step="0.01" min="1"></label>
+        <button class="gold" style="align-self:flex-end" onclick="setTarif()">Simpan Tarif</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="f">Pemakaian (jam/hari)<input type="number" id="jam" value="6" min="0.5" max="24" step="0.5"></label>
+        <label class="f">Hari<input type="number" id="hari" value="30" min="1" max="31"></label>
+        <button style="align-self:flex-end" onclick="hitungTagihan()">Hitung Tagihan</button>
+      </div>
+      <div id="tagihanOut" style="margin-top:12px"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>Relasi objek:</b> Ruangan ◆ PanelSirkuitRuang (komposisi) · Ruangan ◇ BebanListrik* (agregasi) · SmartHomeManager ◇ Ruangan* (agregasi) · SmartHomeManager → TarifListrikPLN (asosiasi)<br>
+  Proyek PBO · Teknik Komputer · Universitas Jenderal Soedirman
+</footer>
+<div id="toast"></div>
+
+<script>
+let S = null, editingName = false, tagihan = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fW = n => (Math.round(n * 10) / 10).toLocaleString('id-ID') + ' W';
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const ICON = {lampu:'💡', ac:'❄️', waterheater:'♨️', inverter:'☀️', umum:'🔌', sumber:'⚡'};
+const KELAS = {lampu:'Lampu (kecerahan)', ac:'AC (suhu 16–30 °C)', waterheater:'Pemanas Air', inverter:'Inverter Surya (sumber)', umum:'Perangkat Umum', sumber:'Sumber Energi Lain'};
+
+let toastT;
+function toast(msg, err) {
+  const t = $('#toast'); t.textContent = msg; t.className = (err ? 'err ' : '') + 'show';
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = err ? 'err' : '', 3200);
+}
+async function api(path, params, post) {
+  try {
+    const opt = post === false ? {} : {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(params || {})};
+    const res = await fetch(path, opt), j = await res.json();
+    if (!j.ok) { toast(j.error || 'Terjadi kesalahan', true); if (S) render(); return null; }
+    S = j.state; if (j.tagihan) tagihan = j.tagihan;
+    render(); if (j.msg && post !== false) toast(j.msg);
+    return j;
+  } catch (e) { toast('Tidak dapat terhubung ke server C++. Pastikan program sedang berjalan.', true); return null; }
+}
+const aksi = (p, params) => api(p, params);
+const atur = (id, key, val) => api('/api/perangkat/atur', {id, [key]: val});
+
+/* ---------- aksi ---------- */
+function simpanNama() {
+  const v = $('#namaInput').value; editingName = false;
+  api('/api/rumah/nama', {nama: v});
+}
+function setBatasRumah() { api('/api/rumah/batas', {batas: $('#batasRumah').value}); }
+function tambahRuangan() {
+  api('/api/ruangan/tambah', {nama: $('#rNama').value, batas: $('#rBatas').value}).then(r => { if (r) $('#rNama').value = ''; });
+}
+function ubahRuangan(id) {
+  const r = S.ruangan.find(x => x.id === id); if (!r) return;
+  const nama = prompt('Nama ruangan:', r.nama); if (nama === null) return;
+  const batas = prompt('Batas daya panel (W):', r.batas); if (batas === null) return;
+  api('/api/ruangan/ubah', {id, nama, batas});
+}
+function hapusRuangan(id) {
+  const r = S.ruangan.find(x => x.id === id); if (!r) return;
+  if (confirm('Hapus ruangan "' + r.nama + '"?\nPerangkat di dalamnya akan dipindah ke gudang.')) api('/api/ruangan/hapus', {id});
+}
+function pasang(rid) {
+  const jid = $('#pj-' + rid).value; if (!jid) { toast('Katalog kosong — tambahkan jenis perangkat dulu', true); return; }
+  api('/api/perangkat/pasang', {jenisId: jid, ruanganId: rid, nama: $('#pn-' + rid).value});
+}
+function hapusPerangkat(id) {
+  if (confirm('Hapus perangkat ini secara permanen?')) api('/api/perangkat/hapus', {id});
+}
+function pindah(id, sel) { if (sel.value === '') return; api('/api/perangkat/pindah', {id, ruanganId: sel.value}); }
+function tambahJenis() {
+  api('/api/jenis/tambah', {nama: $('#jNama').value, kelas: $('#jKelas').value, watt: $('#jWatt').value, prioritas: $('#jPrio').value})
+    .then(r => { if (r) $('#jNama').value = ''; });
+}
+function hapusJenis(id) {
+  const j = S.katalog.find(x => x.id === id);
+  if (j && confirm('Hapus jenis "' + j.nama + '" dari katalog?\n(Perangkat yang sudah terpasang tidak ikut terhapus.)')) api('/api/jenis/hapus', {id});
+}
+function setTarif() { api('/api/tarif', {perKwh: $('#tarif').value}); }
+function hitungTagihan() { api('/api/tagihan', {jam: $('#jam').value, hari: $('#hari').value}); }
+
+/* ---------- render ---------- */
+function devRow(d, rid) {
+  let ctl = '';
+  if (d.tipe === 'ac') ctl = `<span class="stepper">Suhu <button class="ghost icon" onclick="atur(${d.id},'suhu',${d.suhu - 1})">−</button><span>${d.suhu}°C</span><button class="ghost icon" onclick="atur(${d.id},'suhu',${d.suhu + 1})">+</button></span>`;
+  else if (d.tipe === 'lampu') ctl = `<label class="sl">Terang <input type="range" min="0" max="100" value="${d.kecerahan}" oninput="this.nextElementSibling.textContent=this.value+'%'" onchange="atur(${d.id},'kecerahan',this.value)"><b>${d.kecerahan}%</b></label>`;
+  else if (d.tipe === 'inverter') ctl = `<label class="sl">Matahari <input type="range" min="0" max="100" value="${d.intensitas}" oninput="this.nextElementSibling.textContent=this.value+'%'" onchange="atur(${d.id},'intensitas',this.value)"><b>${d.intensitas}%</b></label>`;
+  const prio = [1,2,3,4,5].map(p => `<option value="${p}" ${p === d.prioritas ? 'selected' : ''}>P${p}</option>`).join('');
+  const dest = S.ruangan.filter(r => r.id !== rid).map(r => `<option value="${r.id}">${esc(r.nama)}</option>`).join('') + (rid ? '<option value="0">↩ Gudang</option>' : '');
+  const daya = d.menyala ? fW(d.daya) : 'mati';
+  return `<div class="dev ${d.menyala ? '' : 'off'} ${d.sumber ? 'src' : ''}">
+    <div class="row">
+      <span style="font-size:1.2rem">${ICON[d.tipe] || '🔌'}</span>
+      <span class="nm">${esc(d.nama)}</span>
+      <span class="badge gray">${esc(d.label)}</span>
+      <span class="pw">${daya}</span>
+      <label class="switch" title="Nyalakan / matikan"><input type="checkbox" ${d.menyala ? 'checked' : ''} onchange="aksi('/api/perangkat/toggle',{id:${d.id}})"><span></span></label>
+    </div>
+    <div class="row spread ctl">
+      <span>${ctl || '<span class="muted">Nominal ' + fW(d.watt) + '</span>'}</span>
+      <span class="row">
+        <select title="Prioritas (P1 = paling penting)" onchange="atur(${d.id},'prioritas',this.value)">${prio}</select>
+        <select title="Pindahkan perangkat" onchange="pindah(${d.id},this)"><option value="">${rid ? 'Pindah ke…' : 'Pasang di…'}</option>${dest}</select>
+        <button class="ghost icon" title="Hapus perangkat" onclick="hapusPerangkat(${d.id})">🗑</button>
+      </span>
+    </div>
+  </div>`;
+}
+function level(ratio) { return ratio >= 1 ? 'bad' : ratio >= 0.8 ? 'warn' : ''; }
+
+function render() {
+  if (!S) return;
+  // header
+  $('#head').innerHTML = editingName
+    ? `<div class="name-edit"><input id="namaInput" type="text" maxlength="60" value="${esc(S.rumah.nama)}" onkeydown="if(event.key==='Enter')simpanNama();if(event.key==='Escape'){editingName=false;render();}"><button class="gold" onclick="simpanNama()">Simpan</button><button class="ghost" style="color:#F2D27A;border-color:#F2D27A" onclick="editingName=false;render()">Batal</button></div>`
+    : `<h1 class="rumah">${esc(S.rumah.nama)} <button class="edit-btn" onclick="editingName=true;render();$('#namaInput').focus();$('#namaInput').select()">✎ Ganti nama</button></h1>`;
+  document.title = S.rumah.nama + ' · Rumah Gadang Pintar';
+  // stats
+  const R = S.ringkasan, ratio = R.netto / S.rumah.batas;
+  $('#stats').innerHTML =
+    `<div class="card stat"><div class="lbl">Konsumsi Perangkat</div><div class="val">${fW(R.konsumsi)}</div></div>` +
+    `<div class="card stat sun"><div class="lbl">☀ Produksi Surya</div><div class="val">${fW(R.produksi)}</div></div>` +
+    `<div class="card stat"><div class="lbl">Beban Netto dari PLN</div><div class="val">${fW(R.netto)}</div></div>` +
+    `<div class="card stat"><div class="lbl">Kapasitas MCB</div><div class="val">${fW(S.rumah.batas)}</div></div>`;
+  const lv = level(ratio);
+  $('#meterRumah').className = 'meter ' + lv;
+  $('#meterRumah').firstElementChild.style.width = Math.max(0, Math.min(100, ratio * 100)) + '%';
+  $('#statusRumah').innerHTML = `<span class="badge ${lv}">${lv === 'bad' ? 'OVERLOAD' : lv === 'warn' ? 'WASPADA' : 'AMAN'}</span>`;
+  $('#meterText').textContent = Math.round(ratio * 100) + '% dari kapasitas · ' + (R.overload ? 'listrik berisiko trip — jalankan load shedding' : 'beban dalam batas aman');
+  if (document.activeElement !== $('#batasRumah')) $('#batasRumah').value = S.rumah.batas;
+  // ruangan
+  const opts = S.katalog.map(j => `<option value="${j.id}">${ICON[j.kelas] || '🔌'} ${esc(j.nama)} (${j.watt} W)</option>`).join('');
+  $('#rooms').innerHTML = S.ruangan.length ? S.ruangan.map(r => {
+    const ratioR = Math.max(0, r.beban) / r.batas, l = level(ratioR);
+    return `<section class="card ${r.trip ? 'trip' : ''}">
+      <div class="row spread">
+        <h3>🏠 ${esc(r.nama)}</h3>
+        <span class="row"><span class="badge ${l}">${r.trip ? 'OVERLOAD' : l === 'warn' ? 'WASPADA' : 'AMAN'}</span>
+          <button class="ghost icon" title="Ubah nama / batas" onclick="ubahRuangan(${r.id})">✎</button>
+          <button class="ghost icon" title="Hapus ruangan" onclick="hapusRuangan(${r.id})">🗑</button></span>
+      </div>
+      <div class="meter ${l}"><i style="width:${Math.min(100, ratioR * 100)}%"></i></div>
+      <div class="muted">Panel sirkuit: ${fW(r.beban)} / ${fW(r.batas)}</div>
+      ${r.perangkat.length ? r.perangkat.map(d => devRow(d, r.id)).join('') : '<div class="empty">Belum ada perangkat di ruangan ini.</div>'}
+      <div class="row" style="margin-top:12px;padding-top:10px;border-top:1px dashed #cdb98a">
+        <select id="pj-${r.id}">${opts}</select>
+        <input type="text" id="pn-${r.id}" placeholder="Nama (opsional)" maxlength="40" style="width:130px">
+        <button class="gold" onclick="pasang(${r.id})">Pasang</button>
+      </div>
+    </section>`;
+  }).join('') : '<div class="card empty">Belum ada ruangan. Tambahkan ruangan di bawah.</div>';
+  // gudang
+  $('#gudang').innerHTML = S.gudang.length ? S.gudang.map(d => devRow(d, 0)).join('') : '<div class="empty">Gudang kosong.</div>';
+  // katalog
+  $('#katalog').innerHTML = S.katalog.length ? S.katalog.map(j => `<div class="cat">
+      <span class="i">${ICON[j.kelas] || '🔌'}</span>
+      <div style="flex:1"><b>${esc(j.nama)}</b><div class="muted">${KELAS[j.kelas] || j.kelas} · ${j.watt} W · P${j.prioritas}</div></div>
+      <button class="ghost icon" title="Hapus jenis" onclick="hapusJenis(${j.id})">🗑</button></div>`).join('')
+    : '<div class="empty">Katalog kosong. Tambahkan jenis perangkat di sebelah kanan.</div>';
+  // log & tarif
+  $('#log').innerHTML = S.log.map(l => `<div>${esc(l)}</div>`).join('');
+  $('#autoShed').checked = S.auto;
+  $('#golongan').textContent = 'Golongan tarif: ' + S.tarif.golongan;
+  if (document.activeElement !== $('#tarif')) $('#tarif').value = S.tarif.perKwh;
+  $('#tagihanOut').innerHTML = tagihan
+    ? `<div class="card" style="background:#fff3cf;box-shadow:none"><div class="muted">Estimasi ${tagihan.hari} hari × ${tagihan.jam} jam/hari pada beban saat ini</div>
+       <div class="row spread" style="margin-top:6px"><span>Energi dari PLN</span><span class="big">${Number(tagihan.kwh).toLocaleString('id-ID')} kWh</span></div>
+       <div class="row spread"><span>Perkiraan tagihan</span><span class="big">${rp(tagihan.biaya)}</span></div></div>`
+    : '<div class="muted">Klik “Hitung Tagihan” untuk memperkirakan biaya bulanan.</div>';
+}
+api('/api/state', null, false);
+</script>
+</body>
+</html>
