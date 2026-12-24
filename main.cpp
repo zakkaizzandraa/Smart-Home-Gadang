@@ -7,7 +7,7 @@
 //  Frontend : web/index.html (GUI tema Minangkabau, dibuka lewat browser)
 //
 //  Kompilasi:
-//    Linux/macOS : g++ -std=c++17 -O2 -pthread -o rumahgadang main.cpp
+//    Linux/macOS : g++ -std=c++17 -O2 -o rumahgadang main.cpp
 //    Windows     : g++ -std=c++17 -O2 -o rumahgadang.exe main.cpp -lws2_32
 //    (MSVC)      : cl /std:c++17 /EHsc /O2 main.cpp
 //  Jalankan dari folder yang berisi folder "web", lalu buka http://127.0.0.1:8080
@@ -28,9 +28,7 @@
 #include <map>
 #include <memory>
 #include <sstream>
-#include <mutex>
 #include <stdexcept>
-#include <thread>
 #include <string>
 #include <vector>
 
@@ -745,12 +743,17 @@ static void parseParams(const std::string& s, std::map<std::string, std::string>
         i = amp + 1;
     }
 }
+// ---------- debugging: 1 = sukses, 0 = gagal ----------
+static void debug(bool sukses, const std::string& pesan) {
+    std::cout << (sukses ? "[SUKSES] 1  " : "[GAGAL]  0  ") << pesan << std::endl;
+}
+// batas tunggu 1 detik, supaya koneksi kosong dari browser tidak membuat server macet
 static void setTimeout(sock_t c) {
 #ifdef _WIN32
-    DWORD ms = 5000;
+    DWORD ms = 1000;
     setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&ms), sizeof ms);
 #else
-    timeval tv; tv.tv_sec = 5; tv.tv_usec = 0;
+    timeval tv; tv.tv_sec = 1; tv.tv_usec = 0;
     setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
 #endif
 }
@@ -804,56 +807,65 @@ static bool bacaFile(const std::string& path, std::string& isi) {
 }
 
 int main(int argc, char** argv) {
-    int port = argc > 1 ? std::atoi(argv[1]) : 8080;
+    const char* envPort = std::getenv("PORT");     // diisi oleh layanan hosting (Render)
+    int port = argc > 1 ? std::atoi(argv[1]) : (envPort ? std::atoi(envPort) : 8080);
     if (port <= 0 || port > 65535) port = 8080;
 #ifdef _WIN32
     WSADATA wsa;
     if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) { std::cerr << "WSAStartup gagal\n"; return 1; }
 #endif
     sock_t srv = socket(AF_INET, SOCK_STREAM, 0);
-    if (srv == INVALID_SOCKET) { std::cerr << "Gagal membuat socket\n"; return 1; }
+    if (srv == INVALID_SOCKET) { debug(false, "Membuat socket"); return 1; }
+    debug(true, "Membuat socket");
     int yes = 1;
     setsockopt(srv, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&yes), sizeof yes);
     sockaddr_in addr; std::memset(&addr, 0, sizeof addr);
     addr.sin_family = AF_INET;
     addr.sin_port = htons(static_cast<unsigned short>(port));
-    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);           // hanya bisa diakses dari komputer ini
+    // di komputer sendiri: hanya localhost. Di hosting: terima akses dari internet.
+    addr.sin_addr.s_addr = htonl(envPort ? INADDR_ANY : INADDR_LOOPBACK);
     if (bind(srv, reinterpret_cast<sockaddr*>(&addr), sizeof addr) != 0 || listen(srv, 16) != 0) {
-        std::cerr << "Gagal membuka port " << port << " (mungkin sedang dipakai). Coba: ./rumahgadang 9090\n";
+        debug(false, "Membuka port " + std::to_string(port) + " (sedang dipakai? tutup program lama)");
         return 1;
     }
+    debug(true, "Membuka port " + std::to_string(port));
+    std::string cekHtml;
+    debug(bacaFile("web/index.html", cekHtml) || bacaFile("index.html", cekHtml) || bacaFile("../web/index.html", cekHtml),
+          "Membaca file index.html");
     RumahPintarApp app;
-    std::mutex mtx;
+    debug(true, "Memuat data rumah");
     std::cout << "==============================================\n"
               << "  RUMAH GADANG PINTAR sedang berjalan\n"
               << "  Buka di browser: http://127.0.0.1:" << port << "\n"
               << "  Tekan Ctrl+C untuk berhenti\n"
-              << "==============================================\n";
+              << "==============================================" << std::endl;
+#ifdef _WIN32
+    std::system(("start http://127.0.0.1:" + std::to_string(port)).c_str());   // buka browser otomatis
+#endif
     while (true) {
         sock_t c = accept(srv, nullptr, nullptr);
         if (c == INVALID_SOCKET) continue;
-        // tiap koneksi diproses di thread sendiri agar koneksi kosong dari browser tidak membuat server macet
-        std::thread([c, &app, &mtx]() {
         std::string method, path, query, body;
         if (bacaRequest(c, method, path, query, body)) {
             if (method == "GET" && (path == "/" || path == "/index.html")) {
                 std::string html;
-                if (bacaFile("web/index.html", html) || bacaFile("index.html", html) || bacaFile("../web/index.html", html))
+                bool ada = bacaFile("web/index.html", html) || bacaFile("index.html", html) || bacaFile("../web/index.html", html);
+                debug(ada, "Membuka halaman web");
+                if (ada)
                     kirim(c, 200, "text/html; charset=utf-8", html);
                 else
                     kirim(c, 404, "text/plain; charset=utf-8", "File web/index.html tidak ditemukan. Jalankan program dari folder proyek.");
             } else if (path.compare(0, 5, "/api/") == 0) {
                 std::map<std::string, std::string> params;
                 parseParams(query, params); parseParams(body, params);
-                Resp r;
-                { std::lock_guard<std::mutex> lock(mtx); r = app.handle(method, path, params); }
+                Resp r = app.handle(method, path, params);
+                debug(r.status == 200, method + " " + path);
                 kirim(c, r.status, r.type, r.body);
             } else {
                 kirim(c, 404, "text/plain; charset=utf-8", "Tidak ditemukan");
             }
         }
         CLOSESOCK(c);
-        }).detach();
     }
     return 0;
 }
